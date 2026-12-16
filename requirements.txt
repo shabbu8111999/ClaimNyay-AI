@@ -1,0 +1,40 @@
+# ClaimNyay dependencies (no version pins; uv.lock handles reproducibility)
+
+# ---- Backend / API ----
+fastapi                 # web backend
+uvicorn[standard]       # ASGI server that runs FastAPI
+python-multipart        # file uploads (PDF rejection letter, policy, bill)
+pydantic                # data validation + extraction schemas
+pydantic-settings       # load config/keys from .env
+
+# ---- LLM + Agent ----
+anthropic               # Claude API client
+langgraph               # agent orchestration (nodes, state, human review step)
+
+# ---- Document extraction ----
+pypdf                   # read text from policy/bill PDFs
+
+# ---- Retrieval (hybrid RAG) ----
+chromadb                # local vector store
+sentence-transformers   # embeddings + cross-encoder reranker
+rank-bm25               # keyword search (the BM25 half of hybrid)
+
+# ---- MCP server ----
+mcp                     # expose tools: lookup_clause, check_non_payable_item, etc.
+
+# ---- Guardrails / PII redaction ----
+presidio-analyzer       # detect Aadhaar / PAN / phone
+presidio-anonymizer     # redact what Presidio finds
+spacy                   # NLP model Presidio runs on
+
+# ---- Observability + evals ----
+langfuse                # tracing + cost per case
+scikit-learn            # accuracy, macro-F1, Cohen's kappa
+pandas                  # handle the eval dataset
+
+# ---- Reliability ----
+tenacity                # retry/backoff on API calls
+
+# ---- Dev only (prefer: uv add --dev pytest ruff) ----
+# pytest                # tests + the eval gate
+# ruff                  # lint + format

@@ -19,4 +19,28 @@ An AI agent that helps people in India check rejected or partly paid health insu
 - It drafts a grievance (complaint) letter for you.
 - It shows where to complain next, and by when: insurer → Bima Bharosa → Insurance Ombudsman.
 
+## Tech Stack
+
+| Area | Tool | Role in ClaimNyay |
+|---|---|---|
+| Backend / API | FastAPI | Serves the app and accepts the uploaded documents |
+| | Uvicorn | Runs the FastAPI server |
+| | python-multipart | Handles PDF file uploads |
+| | Pydantic | Validates data and defines the extraction schemas |
+| | pydantic-settings | Loads the API key and config from `.env` |
+| LLM + Agent | anthropic | Calls Claude |
+| | LangGraph | Runs the agent: retrieve → verify citation → human review |
+| Document AI | pypdf | Reads text from the policy and bill PDFs |
+| Retrieval (hybrid RAG) | ChromaDB | Local vector store for the knowledge base |
+| | sentence-transformers | Embeddings and the reranker |
+| | rank-bm25 | Keyword search (the BM25 half of hybrid search) |
+| MCP server | mcp | Exposes the tools (`lookup_clause`, `check_non_payable_item`, `compute_waiting_period`, `draft_grievance`) |
+| Guardrails / PII | Presidio | Detects and masks Aadhaar / PAN |
+| | spaCy | NLP model that Presidio runs on |
+| Observability + evals | Langfuse | Traces each run and tracks cost per case |
+| | scikit-learn | Accuracy, macro-F1 and Cohen's κ |
+| | pandas | Holds the evaluation dataset |
+| Reliability | tenacity | Retries Claude calls on rate limits and timeouts |
+| Dev | pytest, ruff | Tests with the eval gate, plus lint and format |
+
 > Work in progress. Not legal advice.
