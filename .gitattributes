@@ -1,0 +1,8 @@
+# Keep binary files byte-exact (no CRLF/LF conversion)
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
