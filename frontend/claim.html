@@ -1,1 +1,38 @@
-<!-- ClaimNyay: upload documents and show the verdict for each deduction. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ClaimNyay</title>
+  <link rel="stylesheet" href="/static/design.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>ClaimNyay</h1>
+    <p class="sub">Check a rejected or partly paid health insurance claim.</p>
+
+    <form id="claim-form">
+      <label>Rejection / settlement letter (PDF)
+        <input type="file" name="letter" accept="application/pdf" required />
+      </label>
+      <label>Policy document (PDF)
+        <input type="file" name="policy" accept="application/pdf" required />
+      </label>
+      <label>Hospital bill (PDF)
+        <input type="file" name="bill" accept="application/pdf" required />
+      </label>
+      <button type="submit">Analyse claim</button>
+    </form>
+
+    <p id="status" class="status"></p>
+    <section id="results"></section>
+    <section id="grievance-box" hidden>
+      <h2>Draft grievance letter</h2>
+      <pre id="grievance"></pre>
+    </section>
+
+    <p class="disclaimer">Work in progress. Not legal advice.</p>
+  </main>
+  <script src="/static/logic.js"></script>
+</body>
+</html>

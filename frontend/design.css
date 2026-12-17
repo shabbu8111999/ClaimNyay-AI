@@ -1,1 +1,26 @@
 /* ClaimNyay frontend styles. */
+:root { --green:#1a7f37; --orange:#c76a00; --gray:#666; --bg:#f4f5f7; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:system-ui, Arial, sans-serif; background:var(--bg); color:#1a1a1a; }
+.card { max-width:720px; margin:40px auto; background:#fff; padding:28px 32px;
+        border-radius:12px; box-shadow:0 1px 6px rgba(0,0,0,.08); }
+h1 { margin:0 0 4px; }
+.sub { margin:0 0 20px; color:var(--gray); }
+form { display:flex; flex-direction:column; gap:14px; }
+label { display:flex; flex-direction:column; gap:6px; font-size:14px; font-weight:600; }
+input[type=file] { font-weight:400; }
+button { margin-top:8px; padding:10px 16px; border:0; border-radius:8px;
+         background:#1a4fff; color:#fff; font-size:15px; cursor:pointer; }
+button:disabled { background:#9bb0ff; cursor:default; }
+.status { min-height:20px; color:var(--gray); }
+.verdict { border:1px solid #e3e3e3; border-radius:10px; padding:14px 16px; margin:12px 0; }
+.verdict h3 { margin:0 0 8px; font-size:15px; }
+.badge { display:inline-block; padding:2px 10px; border-radius:999px; color:#fff;
+         font-size:12px; font-weight:700; text-transform:uppercase; }
+.badge.valid { background:var(--green); }
+.badge.contestable { background:var(--orange); }
+.badge.need_more_info { background:var(--gray); }
+.cite { font-size:13px; background:#f7f7f9; border-left:3px solid #ccc; padding:8px 10px; margin-top:8px; }
+.cite.ok { border-left-color:var(--green); }
+pre { white-space:pre-wrap; background:#f7f7f9; padding:14px; border-radius:8px; font-family:inherit; }
+.disclaimer { margin-top:24px; font-size:12px; color:var(--gray); }
