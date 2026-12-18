@@ -3,8 +3,9 @@ from typing import TypedDict
 
 from langgraph.graph import StateGraph, START, END
 
-from agent.nodes import analyze_deduction, draft_grievance
+from agent.nodes import analyze_deduction, build_policy_context, draft_grievance
 from agent.verifier import verify_verdict
+
 
 class AnalysisState(TypedDict):
     case: dict
@@ -12,15 +13,21 @@ class AnalysisState(TypedDict):
     verdicts: list
     grievance: str
 
+
 def _analyze(state: AnalysisState) -> dict:
-    deductions = state["case"].get("rejection", {}).get("deductions", [])
-    return {"verdicts": [analyze_deduction(d, state.get("as_of")) for d in deductions]}
+    case, as_of = state["case"], state.get("as_of")
+    context = build_policy_context(case, as_of)
+    deductions = case.get("rejection", {}).get("deductions", [])
+    return {"verdicts": [analyze_deduction(d, as_of, context) for d in deductions]}
+
 
 def _verify(state: AnalysisState) -> dict:
     return {"verdicts": [verify_verdict(v, v.get("_sources", [])) for v in state["verdicts"]]}
 
+
 def _draft(state: AnalysisState) -> dict:
     return {"grievance": draft_grievance(state["case"], state["verdicts"])}
+
 
 def build_graph():
     g = StateGraph(AnalysisState)
@@ -32,6 +39,7 @@ def build_graph():
     g.add_edge("verify", "draft")
     g.add_edge("draft", END)
     return g.compile()
+
 
 def run_analysis(case: dict, as_of: str | None = None) -> dict:
     result = build_graph().invoke({"case": case, "as_of": as_of, "verdicts": [], "grievance": ""})

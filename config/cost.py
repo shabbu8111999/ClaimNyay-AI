@@ -12,7 +12,7 @@ PRICING = {
 }
 
 _lock = threading.Lock()
-_totals = {"calls": 0, "input_tokens": 0, "output_tokens": 0, "cost_used": 0.0}
+_totals = {"calls": 0, "input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0}
 
 def record(model: str, input_tokens: int, output_tokens: int) -> dict:
     """Cost one call, add it to the running total, and print a line to the terminal."""

@@ -21,6 +21,8 @@ def complete(system: str, user: str, max_tokens: int | None = None) -> str:
         max_tokens=max_tokens or settings.max_output_tokens,
         system=system,
         messages=[{"role":"user", "content":user}],
+        thinking={"type": "disabled"},
     )
     record(settings.claude_model, response.usage.input_tokens, response.usage.output_tokens)
-    return response.content[0].text
+    # Newer Claude models may emit a reasoning block first, so take the text block(s).
+    return "".join(b.text for b in response.content if getattr(b, "type", "") == "text")
