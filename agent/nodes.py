@@ -3,13 +3,15 @@ import json
 from datetime import date
 
 from config.llm import complete
-from retrieval.store import search
+from retrieval.hybrid import hybrid_search
 
 _VERDICT_SYSTEM = (
     "You help an Indian health-insurance policyholder judge a claim deduction. "
     "Base your judgement on the clauses provided and the policy facts given (dates and "
     "elapsed months); do not invent other rules. If a clause depends on how long the policy "
     "has been active (waiting period, moratorium), use the elapsed months stated. "
+    "Moratorium and waiting-period rules apply only to non-disclosure or pre-existing-disease "
+    "disputes; they do not make a non-payable-item exclusion contestable. "
     "Choose verdict: 'valid' (deduction is correct), 'contestable' (worth challenging), "
     "or 'need_more_info'. Quote the single most relevant clause VERBATIM as the citation. "
     'Return ONLY JSON: {"verdict": "...", "reason": "...", "citation": "exact text from a clause"}'
@@ -48,7 +50,7 @@ def build_policy_context(case: dict, as_of: str | None) -> str:
 
 def analyze_deduction(deduction: dict, as_of: str | None, policy_context: str = "") -> dict:
     query = f"{deduction.get('description', '')} {deduction.get('reason', '')}".strip()
-    clauses = search(query, n_results=4, as_of=as_of)
+    clauses = hybrid_search(query, n_results=4, as_of=as_of)
     clause_text = "\n\n".join(f"[{c['source']}] {c['text']}" for c in clauses) or "No clauses found."
     user = (
         f"Policy facts: {policy_context}\n\n"
