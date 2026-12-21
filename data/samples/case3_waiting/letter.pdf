@@ -1,0 +1,50 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 661 >>
+stream
+BT
+/F1 11 Tf
+50 760 Td
+15 TL
+(NIVA BUPA HEALTH INSURANCE - CLAIM REJECTION LETTER) Tj T*
+(Date: 2025-06-15) Tj T*
+(Claim Number: NB-2025-55120) Tj T*
+(Policyholder: Rajesh Menon) Tj T*
+(Policy Number: NB-HEALTH-2024-99015) Tj T*
+() Tj T*
+(We regret to inform you that your claim has been REJECTED.) Tj T*
+() Tj T*
+(Deduction: Full claim amount Rs 1,20,000 is not payable.) Tj T*
+(Reason: The hospitalisation is for diabetes, a pre-existing disease,) Tj T*
+(and the pre-existing disease waiting period is not yet completed.) Tj T*
+() Tj T*
+(Total claimed: Rs 1,20,000.  Total approved: Rs 0.) Tj T*
+(You may escalate to our Grievance Redressal Officer.) Tj T*
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1023
+%%EOF

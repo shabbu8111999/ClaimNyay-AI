@@ -225,3 +225,6 @@ __marimo__/
 # ClaimNyay
 data/vector_store/
 *.log
+
+# Source regulatory PDFs (re-download via knowledge/ingest.py)
+data/knowledge_base/*.pdf
