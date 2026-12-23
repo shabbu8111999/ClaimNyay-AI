@@ -3,8 +3,9 @@ title: ClaimNyay
 emoji: ⚖️
 colorFrom: blue
 colorTo: indigo
-sdk: docker
-app_port: 7860
+sdk: gradio
+sdk_version: 6.34.0
+app_file: gradio_app.py
 pinned: false
 ---
 
@@ -38,7 +39,7 @@ An AI agent that helps people in India check rejected or partly paid health insu
 4. Ask Claude for a verdict and a word-for-word citation, then verify that citation against the retrieved clause.
 5. Draft a grievance letter for the contestable items.
 
-The cost of every run (tokens and USD) is printed to the terminal and shown in the UI.
+The cost of every run (tokens and USD) is tracked per call.
 
 ## Run it locally
 
@@ -51,10 +52,10 @@ uv run python -m spacy download en_core_web_lg      # model that Presidio needs
 #   CLAUDE_MODEL=claude-haiku-5-5        # optional; cheap model, good for testing
 
 uv run --no-sync python -m knowledge.ingest          # build the vector store from the IRDAI PDFs
-uv run --no-sync uvicorn app:app --reload
+uv run --no-sync python gradio_app.py                # Gradio UI  (or: uvicorn app:app --reload)
 ```
 
-Open `http://127.0.0.1:8000`, upload the three PDFs (ready-made samples are in `data/samples/`), and click **Analyse**.
+Open the local URL Gradio prints, upload the three PDFs (samples are in `data/samples/`), and click **Analyse**.
 
 ## Knowledge base (real IRDAI text)
 
@@ -64,19 +65,19 @@ The clauses come from real public IRDAI documents, included in `data/knowledge_b
 
 `knowledge/ingest.py` parses them into a ChromaDB store, so retrieval and the citation check are grounded in real regulatory text.
 
-## Deploy (Hugging Face Spaces, free)
+## Deploy (free, Hugging Face Spaces)
 
-The `Dockerfile` is self-contained: it installs dependencies, downloads the spaCy model, and builds the vector store from the IRDAI PDFs at build time. To deploy:
+The hosted demo runs as a Gradio app (`gradio_app.py`) that reuses the same backend. On a free Hugging Face account:
 
-1. Create a free **Docker** Space on Hugging Face.
+1. Create a new **Space** → SDK **Gradio** → hardware **ZeroGPU** (the free option for personal accounts; CPU and Docker Spaces now need a paid plan).
 2. Push this repo to the Space.
 3. Add `ANTHROPIC_API_KEY` as a **Secret** and `CLAUDE_MODEL=claude-haiku-5-5` as a **Variable**.
 
-The app serves on port **7860**.
+The Space installs the dependencies, downloads the spaCy model, and builds the vector store on first start.
 
 ## Tech stack
 
-- **Backend:** FastAPI + Uvicorn, serving a plain HTML/CSS/JS frontend
+- **UI:** Gradio for the hosted demo (`gradio_app.py`); FastAPI + HTML/CSS/JS for local (`app.py`)
 - **LLM:** Claude via the `anthropic` SDK (model chosen by the `CLAUDE_MODEL` env var)
 - **Agent:** LangGraph — retrieve → verdict → verify → grievance
 - **RAG:** ChromaDB + sentence-transformers embeddings + BM25 (hybrid search), with date-aware clause filtering
@@ -87,7 +88,8 @@ The app serves on port **7860**.
 ## Project structure
 
 ```
-app.py          FastAPI app (API + serves the frontend)
+gradio_app.py   Gradio UI for the hosted demo
+app.py          FastAPI app (local API + serves the HTML frontend)
 config/         settings, Claude client, cost tracking
 extraction/     read PDFs + Pydantic schemas + turn text into structured fields
 knowledge/      ingest the real IRDAI PDFs into the knowledge base
@@ -96,7 +98,6 @@ agent/          LangGraph pipeline + verbatim citation check
 guardrails/     Aadhaar / PAN / phone masking
 frontend/       claim.html, design.css, logic.js
 data/           knowledge_base/ (IRDAI PDFs), samples/ (demo PDFs), vector_store/ (built, ignored)
-Dockerfile      builds and serves the app on Hugging Face Spaces (port 7860)
 ```
 
 **Planned next:** a reranker on top of the hybrid retrieval, MCP tools, and an evaluation harness scored on real Insurance Ombudsman / court decisions.
