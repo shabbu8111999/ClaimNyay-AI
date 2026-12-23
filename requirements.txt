@@ -16,24 +16,17 @@ pypdf                   # read text from policy/bill PDFs
 
 # ---- Retrieval (hybrid RAG) ----
 chromadb                # local vector store
-sentence-transformers   # embeddings + cross-encoder reranker
+sentence-transformers   # embeddings (all-MiniLM-L6-v2)
 rank-bm25               # keyword search (the BM25 half of hybrid)
-
-# ---- MCP server ----
-mcp                     # expose tools: lookup_clause, check_non_payable_item, etc.
 
 # ---- Guardrails / PII redaction ----
 presidio-analyzer       # detect Aadhaar / PAN / phone
 presidio-anonymizer     # redact what Presidio finds
-spacy                   # NLP model Presidio runs on
+spacy                   # NLP engine Presidio runs on (model: en_core_web_lg)
 
-# ---- Observability + evals ----
-langfuse                # tracing + cost per case
-scikit-learn            # accuracy, macro-F1, Cohen's kappa
-pandas                  # handle the eval dataset
-
-# ---- Reliability ----
-tenacity                # retry/backoff on API calls
+# ---- Required by the above (not imported by our code, but needed) ----
+scikit-learn            # hard dependency of sentence-transformers
+tenacity                # hard dependency of chromadb
 
 # ---- Dev only (prefer: uv add --dev pytest ruff) ----
 # pytest                # tests + the eval gate
